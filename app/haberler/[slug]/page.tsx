@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             />
           </div>
 
-          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-2xs space-y-6">
+          <div className="bg-white rounded-2xl p-5 sm:p-10 border border-slate-200 shadow-2xs space-y-6">
             <div
               className="prose prose-slate prose-base max-w-none prose-headings:font-serif prose-headings:text-slate-900 prose-a:text-blue-800"
               dangerouslySetInnerHTML={{ __html: post.content }}

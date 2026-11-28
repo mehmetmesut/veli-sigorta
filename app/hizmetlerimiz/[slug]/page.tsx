@@ -241,7 +241,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 </h2>
 
                 <div
-                  className="prose prose-slate prose-sm sm:prose-base max-w-none prose-headings:font-serif prose-headings:text-slate-900 prose-a:text-blue-800"
+                  className="prose prose-slate prose-base max-w-none prose-headings:font-serif prose-headings:text-slate-900 prose-a:text-blue-800"
                   dangerouslySetInnerHTML={{ __html: service.richContent }}
                 />
               </div>

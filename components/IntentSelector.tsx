@@ -189,7 +189,7 @@ export function IntentSelector({ whatsappNumber }: IntentSelectorProps) {
 
             <Link
               href="/hizmetlerimiz"
-              className="text-xs uppercase tracking-widest font-bold text-[#003366] hover:underline underline-offset-4 flex items-center gap-1.5"
+              className="py-3 -my-3 text-xs uppercase tracking-widest font-bold text-[#003366] hover:underline underline-offset-4 flex items-center gap-1.5"
             >
               <span>Tüm Sigorta Ürünlerini Listele</span>
               <ArrowRight className="w-3.5 h-3.5" />

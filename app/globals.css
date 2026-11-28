@@ -3,6 +3,15 @@
    üretmiyor, ara başlıklar paragraftan ayırt edilmiyordu. */
 @plugin "@tailwindcss/typography";
 
+/* Mobilde 9–10px etiketler okunmuyordu (100'den fazla yerde). Katmansız kural yardımcı
+   sınıfları ezer; masaüstündeki sıkı tipografi olduğu gibi kalır. */
+@media (max-width: 639px) {
+  .text-\[9px\],
+  .text-\[10px\] {
+    font-size: 11px;
+  }
+}
+
 @layer base {
   body {
     font-family: var(--font-govde), system-ui, -apple-system, sans-serif;

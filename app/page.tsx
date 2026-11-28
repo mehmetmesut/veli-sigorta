@@ -217,7 +217,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/hizmetlerimiz"
-                className="text-xs uppercase tracking-widest font-bold text-[#003366] hover:underline underline-offset-4 flex items-center gap-1.5"
+                className="py-3 -my-3 text-xs uppercase tracking-widest font-bold text-[#003366] hover:underline underline-offset-4 flex items-center gap-1.5"
               >
                 <span>Tüm {services.length} Sigorta Türünü İncele</span>
                 <ArrowRight className="w-4 h-4" />
@@ -442,7 +442,7 @@ export default async function HomePage() {
                 </div>
                 <Link
                   href="/haberler"
-                  className="text-xs uppercase tracking-widest font-bold text-[#003366] hover:underline underline-offset-4 flex items-center gap-1.5"
+                  className="py-3 -my-3 text-xs uppercase tracking-widest font-bold text-[#003366] hover:underline underline-offset-4 flex items-center gap-1.5"
                 >
                   <span>Tüm Yazıları Gör</span>
                   <ArrowRight className="w-4 h-4" />
@@ -484,7 +484,7 @@ export default async function HomePage() {
                     <div className="p-5 pt-0 flex justify-end">
                       <Link
                         href={`/haberler/${post.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#003366] hover:underline uppercase tracking-wider"
+                        className="py-3 -my-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#003366] hover:underline uppercase tracking-wider"
                       >
                         <span>Devamını Oku</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -527,7 +527,7 @@ export default async function HomePage() {
             <div className="text-center pt-4">
               <Link
                 href="/sss"
-                className="text-xs font-bold text-[#003366] hover:underline uppercase tracking-widest inline-flex items-center gap-1.5"
+                className="py-3 -my-3 text-xs font-bold text-[#003366] hover:underline uppercase tracking-widest inline-flex items-center gap-1.5"
               >
                 <span>Tüm S.S.S. Sorularını İncele</span>
                 <ArrowRight className="w-4 h-4" />

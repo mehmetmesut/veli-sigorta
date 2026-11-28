@@ -78,12 +78,12 @@ export default async function ServicesPage() {
 
             return (
               <div key={cat.id} className="space-y-6">
-                <div className="border-b border-[#E5E1DB] pb-4 flex items-center justify-between">
-                  <div>
+                <div className="border-b border-[#E5E1DB] pb-4 flex items-start sm:items-center justify-between gap-3">
+                  <div className="min-w-0">
                     <h2 className="text-2xl font-serif text-[#1A1A1A]">{cat.name}</h2>
-                    <p className="text-xs text-[#8A7E72] mt-1">{cat.description}</p>
+                    <p className="text-sm sm:text-xs text-[#8A7E72] mt-1">{cat.description}</p>
                   </div>
-                  <span className="text-xs font-bold text-[#003366] bg-[#F8F6F3] border border-[#E5E1DB] px-3.5 py-1.5 uppercase tracking-wider">
+                  <span className="shrink-0 whitespace-nowrap text-xs font-bold text-[#003366] bg-[#F8F6F3] border border-[#E5E1DB] px-2.5 sm:px-3.5 py-1.5 uppercase tracking-wider">
                     {catServices.length} Poliçe Türü
                   </span>
                 </div>

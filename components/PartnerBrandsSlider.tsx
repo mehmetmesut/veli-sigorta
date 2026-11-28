@@ -30,11 +30,12 @@ export function PartnerBrandsSlider({ partners = [] }: PartnerBrandsSliderProps)
         </div>
 
         {/* Partners Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+        {/* Mobilde 3 sütun: 3 şirketlik portföyde 2 sütun bir kartı yalnız bırakıp boş hücre açıyordu. */}
+        <div className="grid grid-cols-3 md:grid-cols-5 gap-2 sm:gap-4">
           {activePartners.map((partner) => (
             <div
               key={partner.id}
-              className="p-3.5 bg-[#FDFCFB] border border-[#E5E1DB] hover:border-[#003366] transition-all flex flex-col items-center text-center justify-between group"
+              className="p-2.5 sm:p-3.5 bg-[#FDFCFB] border border-[#E5E1DB] hover:border-[#003366] transition-all flex flex-col items-center text-center justify-between group"
             >
               <div className="w-full h-12 flex items-center justify-center p-1">
                 <ContentImage
@@ -46,7 +47,7 @@ export function PartnerBrandsSlider({ partners = [] }: PartnerBrandsSliderProps)
               </div>
 
               <div className="mt-2 text-center w-full">
-                <div className="font-bold text-[11px] text-[#1A1A1A] group-hover:text-[#003366] truncate uppercase tracking-wider">
+                <div className="font-bold text-[11px] leading-tight text-[#1A1A1A] group-hover:text-[#003366] sm:truncate uppercase sm:tracking-wider">
                   {partner.name}
                 </div>
                 {partner.discountNote && (
