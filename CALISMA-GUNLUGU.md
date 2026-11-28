@@ -21,3 +21,7 @@
 | 26.11.2026 16:31 | Apple İşletme: kuruluş hesabı açıldı (Veli Sigorta Aracılık Hizmetleri Ltd. Şti.) | Alan adı doğrulaması reddedildi; belgeyle doğrulama kullanıcıda | Beklemede |
 | 26.11.2026 16:50 | Yandex: saat 9–18, site/e-posta .com.tr, yalnız sitedeki 3 telefon, adres açıklamasında Özgürlük Mah. + Gökkaya Apt.; kaydedildi (200) | Yandex adres veritabanı binayı Yeşiltepe Mah. gösteriyor, seçilebilir Özgürlük adresi yok | Tamamlandı |
 | 26.11.2026 16:50 | Apple: alan adı TXT kaydı Plesk DNS'e eklendi ve doğrulandı; ikinci yöntem için vergi levhası masaüstüne kopyalandı | Belge yükleme ve gönderme kullanıcıda | Devam ediyor |
+| 29.11.2026 01:10 | Mobil UI/UX Faz 1: tipografi eklentisi kaydı (blog/hizmet metni 12→16px), tekrarlanan başlık, iOS form büyütmesi, Türkçe tarih, çakışan etiket | 350px'te doğrulandı (20261129-01/02) | Tamamlandı |
+| 29.11.2026 01:10 | Mobil UI/UX Faz 2: başlık 118→65px, alt eylem çubuğu (Ara/WhatsApp/Hasar), menüye Bilgi Merkezi+Ara, SSS akordiyon (7.928→5.266px) | 350px + masaüstü doğrulandı | Tamamlandı |
+| 29.11.2026 01:10 | Mobil UI/UX Faz 3: kategori-hizmet eşleşmesi (veri), şirket kartları 3 sütun, dokunma alanı 16→40px, 11px altı yazı 104→0 | 350px'te doğrulandı | Tamamlandı |
+| 29.11.2026 01:10 | Mobil UI/UX Faz 4 (panel): yan menü açılır-kapanır (içerik 803→57px), form alanları mobilde 16px, simge düğmeler ≥36px, erişilebilir adlar, telefon kırılması | 15 panel sayfası 350px'te taşmasız; masaüstü değişmedi (20261129-05) | Tamamlandı |
