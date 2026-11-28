@@ -421,7 +421,7 @@ export default function QuotesCrmPage() {
                       <div className="flex items-center gap-2">
                         <a
                           href={`tel:${q.phone}`}
-                          className="font-bold text-blue-900 hover:underline flex items-center gap-1"
+                          className="font-bold text-blue-900 hover:underline flex items-center gap-1 whitespace-nowrap"
                           title="Telefonla Ara"
                         >
                           <Phone className="w-3 h-3 text-slate-400" />

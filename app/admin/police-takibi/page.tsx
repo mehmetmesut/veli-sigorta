@@ -673,7 +673,7 @@ function PoliceTakibiIcerik() {
                         {p.sigortaliAdi && (
                           <div className="text-[10px] text-slate-500">Sigortalı: {p.sigortaliAdi}</div>
                         )}
-                        {c?.mobilTelefon && <div className="text-[10px] text-slate-400">{c.mobilTelefon}</div>}
+                        {c?.mobilTelefon && <div className="text-[10px] text-slate-400 whitespace-nowrap">{c.mobilTelefon}</div>}
                       </td>
                       <td className="px-4 py-3">
                         {/* Branş renkli etiketle gösterilir: onlarca satır arasında
@@ -717,7 +717,7 @@ function PoliceTakibiIcerik() {
                       <td className="px-4 py-3 text-slate-600">{formatTarih(p.baslangicTarihi)}</td>
                       <td className="px-4 py-3 font-semibold text-slate-800">{formatTarih(p.bitisTarihi)}</td>
                       <td className="px-4 py-3">
-                        <span className={`px-2 py-0.5 rounded font-bold ${ACILIYET_STIL[seviye]}`}>
+                        <span className={`inline-block whitespace-nowrap px-2 py-0.5 rounded font-bold ${ACILIYET_STIL[seviye]}`}>
                           {kalan === null ? '—' : kalan < 0 ? `${Math.abs(kalan)} gün önce bitti` : kalan === 0 ? 'Bugün' : `${kalan} gün`}
                         </span>
                       </td>
