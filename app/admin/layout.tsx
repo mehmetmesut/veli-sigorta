@@ -24,6 +24,8 @@ import {
   Network,
   UserCog,
   CalendarClock,
+  Menu as MenuIcon,
+  X,
 } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -33,6 +35,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [authenticated, setAuthenticated] = useState(false);
   /** Menüyü ve sayfa erişimini rol belirler; kimlik doğrulama yanıtından gelir. */
   const [role, setRole] = useState<AdminRole | null>(null);
+  /** Mobilde yan menü açık mı. Masaüstünde (md+) menü her zaman görünür, bu durum yok sayılır. */
+  const [menuAcik, setMenuAcik] = useState(false);
 
   const isLoginPage = pathname === '/admin/login';
 
@@ -132,33 +136,46 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans text-slate-800">
       {/* Top Bar */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-blue-800 text-white flex items-center justify-center font-bold">
+      <header className="sticky top-0 z-40 md:static bg-slate-900 text-white border-b border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          {/* Mobil menü düğmesi: yan menü mobilde 16 başlıkla bütün ekranı kaplayıp içeriği aşağı itiyordu. */}
+          <button
+            type="button"
+            onClick={() => setMenuAcik((acik) => !acik)}
+            aria-expanded={menuAcik}
+            aria-controls="panel-menu"
+            className="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 text-slate-100 text-xs font-bold"
+          >
+            {menuAcik ? <X className="w-4 h-4" /> : <MenuIcon className="w-4 h-4" />}
+            <span>Menü</span>
+          </button>
+          <div className="hidden md:flex w-8 h-8 rounded-lg bg-blue-800 text-white items-center justify-center font-bold">
             <Shield className="w-4 h-4 text-blue-300" />
           </div>
-          <div>
-            <div className="font-extrabold text-sm text-white">Veli Sigorta CMS</div>
-            <div className="text-[10px] text-slate-400">Yönetim & İçerik Paneli v2.0</div>
+          <div className="min-w-0">
+            <div className="font-extrabold text-sm text-white truncate">Veli Sigorta CMS</div>
+            <div className="hidden sm:block text-[10px] text-slate-400">Yönetim & İçerik Paneli v2.0</div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs">
+        <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
           <Link
             href="/"
             target="_blank"
-            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold inline-flex items-center gap-1.5 transition-colors"
+            aria-label="Siteyi görüntüle"
+            className="p-2 sm:px-3 sm:py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold inline-flex items-center gap-1.5 transition-colors"
           >
-            <span>Siteyi Görüntüle</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Siteyi Görüntüle</span>
+            <ExternalLink className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
           </Link>
 
           <button
             onClick={handleLogout}
-            className="px-3 py-1.5 rounded-lg bg-rose-900/60 hover:bg-rose-800 text-rose-200 font-bold inline-flex items-center gap-1.5 transition-colors"
+            aria-label="Çıkış yap"
+            className="p-2 sm:px-3 sm:py-1.5 rounded-lg bg-rose-900/60 hover:bg-rose-800 text-rose-200 font-bold inline-flex items-center gap-1.5 transition-colors"
           >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Çıkış Yap</span>
+            <LogOut className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+            <span className="hidden sm:inline">Çıkış Yap</span>
           </button>
         </div>
       </header>
@@ -166,7 +183,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main Admin Grid Layout */}
       <div className="flex-1 flex flex-col md:flex-row">
         {/* Sidebar Nav */}
-        <aside className="w-full md:w-64 bg-slate-900 text-slate-300 border-r border-slate-800 p-4 shrink-0">
+        <aside
+          id="panel-menu"
+          className={`${menuAcik ? 'block' : 'hidden'} md:block w-full md:w-64 bg-slate-900 text-slate-300 border-r border-slate-800 p-4 shrink-0`}
+        >
           <nav className="space-y-1">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
@@ -176,6 +196,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <Link
                   key={item.href}
                   href={item.href}
+                  // Mobilde seçim yapılınca menü kapanır; yoksa yeni sayfa menünün altında kalırdı.
+                  onClick={() => setMenuAcik(false)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold text-xs transition-all ${
                     isActive
                       ? 'bg-blue-800 text-white shadow-xs'
