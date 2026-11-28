@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { AdminRole } from '@/lib/auth';
 import { sayfayaErisebilirMi } from '@/lib/permissions';
+import { OnaySaglayici } from '@/components/admin/OnayPenceresi';
 import {
   Shield,
   LayoutDashboard,
@@ -213,7 +214,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </aside>
 
         {/* Content View */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+          <OnaySaglayici>{children}</OnaySaglayici>
+        </main>
       </div>
     </div>
   );

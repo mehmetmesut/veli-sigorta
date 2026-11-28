@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useState } from 'react';
 import { List, Shield, Search, Trash2, RefreshCw } from 'lucide-react';
 import { metinAramasiEslesiyorMu } from '@/lib/turkce';
@@ -35,8 +36,10 @@ export default function LogsPage() {
     };
   }, []);
 
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   const handleClearLogs = async () => {
-    if (!confirm('Tüm sistem log geçmişini temizlemek istediğinizden emin misiniz?')) return;
+    if (!(await onayla({ baslik: 'Tüm sistem logları temizlensin mi?', aciklama: 'Log geçmişinin tamamı kalıcı olarak silinir, geri alınamaz.', onayEtiketi: 'Evet, temizle' }))) return;
 
     const res = await fetch('/api/admin/content?fields=auditLogs', {
       method: 'POST',
@@ -70,21 +73,23 @@ export default function LogsPage() {
           <p className="text-xs text-slate-500 mt-0.5">Yönetici paneli güvenlik kayıtları ve işlem geçmişi.</p>
         </div>
 
+        {/* Buton yerleşimi: olumsuz (temizle) solda, olumsuz olmayan sağda. */}
         <div className="flex items-center gap-2">
-          <button
-            onClick={loadData}
-            className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs inline-flex items-center gap-1.5"
-            title="Yenile"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
-
           <button
             onClick={handleClearLogs}
             className="px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 hover:bg-rose-100 font-bold text-xs inline-flex items-center gap-2 border border-rose-200"
           >
             <Trash2 className="w-4 h-4" />
             <span>Log Geçmişini Temizle</span>
+          </button>
+
+          <button
+            onClick={loadData}
+            aria-label="Yenile"
+            className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs inline-flex items-center gap-1.5"
+            title="Yenile"
+          >
+            <RefreshCw className="w-4 h-4" />
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useState } from 'react';
 import {
   Search,
@@ -164,8 +165,11 @@ export default function QuotesCrmPage() {
     setTimeout(() => setMsg(''), 5000);
   };
 
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   const handleDeleteQuote = async (id: string) => {
-    if (!confirm('Bu teklif kaydını silmek istediğinizden emin misiniz?')) return;
+    const hedef = quotes.find((x) => x.id === id);
+    if (!(await onayla({ baslik: `${hedef ? `${hedef.fullName} – ${hedef.serviceName}` : 'Bu'} teklif kaydı silinsin mi?`, aciklama: 'Teklif kaydı kalıcı olarak silinir, geri alınamaz.', onayEtiketi: 'Evet, sil' }))) return;
 
     const sonuc = await icerikSil('quotes', id);
     if (!sonuc.basarili) {
@@ -463,18 +467,19 @@ export default function QuotesCrmPage() {
 
                     <td className="p-3.5 text-right space-x-1 whitespace-nowrap">
                       <button
-                        onClick={() => setSelectedQuote(q)}
-                        className="px-2.5 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[10px]"
-                      >
-                        Detay
-                      </button>
-
-                      <button
                         onClick={() => handleDeleteQuote(q.id)}
+                        aria-label="Teklif kaydını sil"
                         className="p-1.5 rounded bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold"
                         title="Sil"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        onClick={() => setSelectedQuote(q)}
+                        className="px-2.5 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[10px]"
+                      >
+                        Detay
                       </button>
                     </td>
                   </tr>

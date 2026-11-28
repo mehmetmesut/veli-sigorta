@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -267,11 +268,13 @@ export default function CustomerDetailPage() {
    * yalnızca bir işarettir — kayıt listelerde ve müşteri seçicide görünmeye devam
    * eder, hiçbir veri kaybolmaz.
    */
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   async function durumDegistir() {
     if (!musteri) return;
 
     const yeniDurum = !musteri.isActive;
-    if (!confirm(durumOnayMetni(musteriAdi(musteri), yeniDurum, aktifPoliceler.length))) return;
+    if (!(await onayla({ baslik: yeniDurum ? `${musteriAdi(musteri)} yeniden aktifleştirilsin mi?` : `${musteriAdi(musteri)} pasife alınsın mı?`, aciklama: durumOnayMetni(musteriAdi(musteri), yeniDurum, aktifPoliceler.length), onayEtiketi: yeniDurum ? 'Evet, aktifleştir' : 'Evet, pasife al' }))) return;
 
     setSaving(true);
     setHata('');

@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useState } from 'react';
 import { PartnerCompany } from '@/lib/types';
 import { Plus, Edit2, Trash2, Save, X, ExternalLink, Building2, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
@@ -54,8 +55,11 @@ export default function PartnersCmsPage() {
     setTimeout(() => setMsg(''), 3000);
   };
 
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   const handleDelete = async (id: string) => {
-    if (!confirm('Bu şirketi listeden çıkarmak istediğinizden emin misiniz?')) return;
+    const hedef = partners.find((x) => x.id === id);
+    if (!(await onayla({ baslik: `“${hedef?.name ?? 'Şirket'}” listeden çıkarılsın mı?`, aciklama: 'Şirket anlaşmalı şirketler listesinden ve sitedeki logo şeridinden kaldırılır.', onayEtiketi: 'Evet, çıkar' }))) return;
 
     const sonuc = await icerikSil('partners', id);
     if (!sonuc.basarili) {
@@ -250,16 +254,16 @@ export default function PartnersCmsPage() {
 
               <div className="flex items-center gap-1">
                 <button
-                  onClick={() => setEditingPartner(p)}
-                  className="p-1.5 rounded bg-blue-50 text-blue-900 font-bold hover:bg-blue-100"
-                >
-                  <Edit2 className="w-3.5 h-3.5" />
-                </button>
-                <button
                   onClick={() => handleDelete(p.id)}
                   className="p-1.5 rounded bg-rose-50 text-rose-700 font-bold hover:bg-rose-100"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={() => setEditingPartner(p)}
+                  className="p-1.5 rounded bg-blue-50 text-blue-900 font-bold hover:bg-blue-100"
+                >
+                  <Edit2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>

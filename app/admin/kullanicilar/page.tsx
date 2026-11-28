@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Edit2, Trash2, Save, X, Users, ShieldCheck, Eye, Lock } from 'lucide-react';
@@ -152,8 +153,10 @@ export default function SystemUsersPage() {
     setTimeout(() => setMsg(''), 3000);
   };
 
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   const handleDelete = async (user: GorunurKullanici) => {
-    if (!confirm(`${user.email} kullanıcısı silinsin mi?`)) return;
+    if (!(await onayla({ baslik: `${user.email} kullanıcısı silinsin mi?`, aciklama: 'Kullanıcı panele bir daha giriş yapamaz. Bu işlem geri alınamaz.', onayEtiketi: 'Evet, sil' }))) return;
     setHata('');
 
     const res = await fetch(`/api/admin/users?id=${encodeURIComponent(user.id)}`, {
@@ -381,6 +384,13 @@ export default function SystemUsersPage() {
                     {canEdit ? (
                       <div className="flex items-center justify-end gap-2">
                         <button
+                          onClick={() => handleDelete(user)}
+                          className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700"
+                          title="Sil"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
                           onClick={() =>
                             setEditing({
                               id: user.id,
@@ -395,13 +405,6 @@ export default function SystemUsersPage() {
                           title="Düzenle"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(user)}
-                          className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700"
-                          title="Sil"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     ) : (

@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useState } from 'react';
 import { CampaignItem } from '@/lib/types';
 import { Plus, Edit2, Trash2, Save, X, Megaphone, CheckCircle, XCircle, Upload } from 'lucide-react';
@@ -96,8 +97,11 @@ export default function CampaignsCmsPage() {
     setFormError(data.error || 'Kampanya kaydedilemedi.');
   };
 
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   const handleDelete = async (id: string) => {
-    if (!confirm('Bu kampanyayı silmek istediğinizden emin misiniz?')) return;
+    const hedef = campaigns.find((x) => x.id === id);
+    if (!(await onayla({ baslik: `“${hedef?.title ?? 'Kampanya'}” silinsin mi?`, aciklama: 'Kampanya kalıcı olarak silinir, geri alınamaz.', onayEtiketi: 'Evet, sil' }))) return;
 
     // Yanıt eskiden hiç okunmuyordu: sunucu 403/404 döndürdüğünde kampanya silinmediği
     // hâlde ekran silinmiş gibi davranıyordu.
@@ -452,16 +456,16 @@ export default function CampaignsCmsPage() {
 
               <div className="flex items-center gap-1">
                 <button
-                  onClick={() => setEditingCampaign(c)}
-                  className="p-1.5 rounded bg-blue-50 text-blue-900 font-bold hover:bg-blue-100"
-                >
-                  <Edit2 className="w-3.5 h-3.5" />
-                </button>
-                <button
                   onClick={() => handleDelete(c.id)}
                   className="p-1.5 rounded bg-rose-50 text-rose-700 font-bold hover:bg-rose-100"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={() => setEditingCampaign(c)}
+                  className="p-1.5 rounded bg-blue-50 text-blue-900 font-bold hover:bg-blue-100"
+                >
+                  <Edit2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>

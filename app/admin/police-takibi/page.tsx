@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -328,8 +329,10 @@ function PoliceTakibiIcerik() {
     return () => window.removeEventListener('keydown', onKey);
   }, [editing, waPolicy]);
 
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   const handleDelete = async (p: Policy) => {
-    if (!confirm(`${p.policeNo} numaralı poliçeyi silmek istediğinizden emin misiniz?`)) return;
+    if (!(await onayla({ baslik: `${p.policeNo} numaralı poliçe silinsin mi?`, aciklama: 'Poliçe kaydı kalıcı olarak silinir, geri alınamaz.', onayEtiketi: 'Evet, sil' }))) return;
     const res = await fetch('/api/admin/content?fields=customers,policies,services', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -729,6 +732,9 @@ function PoliceTakibiIcerik() {
                               aramak gerekiyordu; poliçeyi ararken telefon veya adres
                               lazım olduğunda akış kopuyordu. Kaydı silinmiş poliçede
                               (müşteri bulunamıyor) düğme devre dışı kalır. */}
+                          <button onClick={() => handleDelete(p)} aria-label={`${p.policeNo} numaralı poliçeyi sil`} title="Sil" className="p-1.5 rounded-lg hover:bg-rose-100 text-rose-600">
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
                           <button
                             onClick={() => c && router.push(`/admin/musteriler/${c.id}`)}
                             disabled={!c}
@@ -757,9 +763,6 @@ function PoliceTakibiIcerik() {
                           </button>
                           <button onClick={() => formuAc(p)} aria-label={`${p.policeNo} numaralı poliçeyi düzenle`} title="Düzenle" className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600">
                             <Edit className="w-3.5 h-3.5" />
-                          </button>
-                          <button onClick={() => handleDelete(p)} aria-label={`${p.policeNo} numaralı poliçeyi sil`} title="Sil" className="p-1.5 rounded-lg hover:bg-rose-100 text-rose-600">
-                            <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </td>

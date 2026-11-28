@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useState } from 'react';
 import { FAQItem } from '@/lib/types';
 import { Plus, Edit2, Trash2, Save, X, HelpCircle, AlertCircle } from 'lucide-react';
@@ -53,8 +54,11 @@ export default function FaqCmsPage() {
     setTimeout(() => setMsg(''), 3000);
   };
 
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   const handleDelete = async (id: string) => {
-    if (!confirm('Bu soruyu silmek istediğinizden emin misiniz?')) return;
+    const hedef = faqs.find((x) => x.id === id);
+    if (!(await onayla({ baslik: `“${hedef?.question ?? 'Soru'}” silinsin mi?`, aciklama: 'Soru kalıcı olarak silinir, geri alınamaz.', onayEtiketi: 'Evet, sil' }))) return;
 
     const sonuc = await icerikSil('faqs', id);
     if (!sonuc.basarili) {
@@ -183,18 +187,18 @@ export default function FaqCmsPage() {
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 <button
-                  onClick={() => setEditingFaq(f)}
-                  aria-label="Soruyu düzenle"
-                  className="p-1.5 rounded bg-blue-50 text-blue-900 font-bold text-xs"
-                >
-                  <Edit2 className="w-3.5 h-3.5" />
-                </button>
-                <button
                   onClick={() => handleDelete(f.id)}
                   aria-label="Soruyu sil"
                   className="p-1.5 rounded bg-rose-50 text-rose-700 font-bold text-xs"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={() => setEditingFaq(f)}
+                  aria-label="Soruyu düzenle"
+                  className="p-1.5 rounded bg-blue-50 text-blue-900 font-bold text-xs"
+                >
+                  <Edit2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useState } from 'react';
 import { BlogPost } from '@/lib/types';
 import { Plus, Edit2, Trash2, Save, X, FileText } from 'lucide-react';
@@ -59,8 +60,11 @@ export default function BlogCmsPage() {
     }
   };
 
+  // Olumsuz işlemler sayfa içi onay penceresinden geçer (buton yerleşimi kuralı).
+  const onayla = useOnay();
   const handleDelete = async (id: string) => {
-    if (!confirm('Bu yazıyı silmek istediğinizden emin misiniz?')) return;
+    const hedef = blogs.find((x) => x.id === id);
+    if (!(await onayla({ baslik: `“${hedef?.title ?? 'Yazı'}” silinsin mi?`, aciklama: 'Yazı kalıcı olarak silinir, geri alınamaz.', onayEtiketi: 'Evet, sil' }))) return;
 
     // Yanıt eskiden hiç okunmuyordu: sunucu 403/404 döndürdüğünde kayıt silinmediği
     // hâlde ekran silinmiş gibi davranıyordu.
@@ -267,16 +271,16 @@ export default function BlogCmsPage() {
                   </td>
                   <td className="p-3 text-right space-x-2">
                     <button
-                      onClick={() => setEditingPost(b)}
-                      className="p-1.5 rounded bg-blue-50 text-blue-900 hover:bg-blue-100 font-bold"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                    </button>
-                    <button
                       onClick={() => handleDelete(b.id)}
                       className="p-1.5 rounded bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => setEditingPost(b)}
+                      className="p-1.5 rounded bg-blue-50 text-blue-900 hover:bg-blue-100 font-bold"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
                     </button>
                   </td>
                 </tr>

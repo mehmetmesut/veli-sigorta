@@ -11,28 +11,19 @@ import { HeroSlider } from '@/components/HeroSlider';
 import { PartnerBrandsSlider } from '@/components/PartnerBrandsSlider';
 import { getInsuranceAgencySchema, acenteSemaEki, yetkiliSirketMetni } from '@/lib/schema';
 import {
-  Shield,
   ShieldCheck,
-  Award,
   Users,
   Clock,
   Phone,
   MessageCircle,
-  Car,
-  HeartPulse,
-  Home,
-  Building2,
   ArrowRight,
   HelpCircle,
   ChevronDown,
   AlertTriangle,
-  FileText,
   MapPin,
   CheckCircle2,
-  Sparkles,
-  ExternalLink,
 } from 'lucide-react';
-import { getWhatsAppUrl, getGeneralWhatsAppUrl } from '@/lib/whatsapp';
+import { getGeneralWhatsAppUrl } from '@/lib/whatsapp';
 import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/page-metadata';
 import { ContentImage } from '@/components/ContentImage';
@@ -53,7 +44,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const db = await getDb();
   const company = db.companyInfo;
-  const services = db.services.filter((s) => s.isPublished).sort((a, b) => a.order - b.order);
   const blogs = db.blogs.filter((b) => b.isPublished).slice(0, 3);
   const faqs = db.faqs.slice(0, 5);
   const campaigns = db.campaigns || [];
@@ -62,7 +52,7 @@ export default async function HomePage() {
   const baseUrl = process.env.APP_URL || 'https://velisigorta.com.tr';
   const agencySchema = getInsuranceAgencySchema(company, baseUrl, acenteSemaEki(db));
 
-  const popularServices = services.slice(0, 6);
+
   const experienceYears = Math.max(0, new Date().getFullYear() - company.establishedYear);
 
   const stats = [
@@ -202,87 +192,6 @@ export default async function HomePage() {
 
         {/* INTENT SELECTOR SECTION ("Neyi Sigortalamak İstiyorsunuz?") */}
         <IntentSelector whatsappNumber={company.whatsappNumber} />
-
-        {/* POPULAR INSURANCE SERVICES GRID */}
-        <section className="py-16 px-4 sm:px-8 bg-[#FDFCFB]">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 pb-4 border-b border-[#E5E1DB]">
-              <div>
-                <span className="text-[11px] font-semibold text-[#8A7E72] uppercase tracking-[0.3em] block mb-1">
-                  Öne Çıkan Ürünlerimiz
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-serif text-[#1A1A1A] tracking-tight">
-                  Öne Çıkan Sigorta Hizmetlerimiz
-                </h2>
-              </div>
-              <Link
-                href="/hizmetlerimiz"
-                className="py-3 -my-3 text-xs uppercase tracking-widest font-bold text-[#003366] hover:underline underline-offset-4 flex items-center gap-1.5"
-              >
-                <span>Tüm {services.length} Sigorta Türünü İncele</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {popularServices.map((service) => {
-                const whatsappUrl = getWhatsAppUrl(company.whatsappNumber, service.title, 'teklif');
-
-                return (
-                  <div
-                    key={service.slug}
-                    className="bg-white p-6 border border-[#E5E1DB] hover:border-[#1A1A1A] transition-all flex flex-col justify-between group"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="px-2.5 py-1 bg-[#1A1A1A] text-white text-[9px] font-bold uppercase tracking-[0.2em]">
-                          {service.isMandatory ? 'Yasal Zorunlu' : 'İsteğe Bağlı'}
-                        </span>
-                        <Shield className="w-5 h-5 text-[#003366]" />
-                      </div>
-
-                      <h3 className="text-lg font-bold text-[#1A1A1A] group-hover:text-[#003366] transition-colors uppercase tracking-wider">
-                        {service.title}
-                      </h3>
-
-                      <p className="text-xs text-[#555] mt-2 line-clamp-3 leading-relaxed">
-                        {service.shortDescription}
-                      </p>
-
-                      <div className="mt-4 space-y-2 border-t border-[#E5E1DB] pt-3">
-                        {service.coverage.slice(0, 3).map((cov, i) => (
-                          <div key={i} className="flex items-start gap-2 text-[11px] text-[#1A1A1A]">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#003366] shrink-0 mt-0.5" />
-                            <span>{cov}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-6 mt-6 border-t border-[#E5E1DB] flex items-center gap-3">
-                      <Link
-                        href={`/hizmetlerimiz/${service.slug}`}
-                        className="flex-1 text-center py-2.5 px-3 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white text-[#1A1A1A] font-bold text-[11px] uppercase tracking-wider transition-all"
-                      >
-                        Detaylı İncele
-                      </Link>
-
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="py-2.5 px-3.5 bg-[#003366] hover:bg-blue-900 text-white font-bold text-[11px] uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5 text-[#F27D26]" />
-                        <span>Teklif Al</span>
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
         {/* WHY VELI SIGORTA / FAMILY BUSINESS STORY */}
         <section className="py-16 px-4 sm:px-8 bg-white border-y border-[#E5E1DB]">
