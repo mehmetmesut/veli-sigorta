@@ -675,7 +675,7 @@ function PoliceTakibiIcerik() {
                         )}
                         {c?.mobilTelefon && <div className="text-[10px] text-slate-400 whitespace-nowrap">{c.mobilTelefon}</div>}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3 min-w-56 sm:min-w-0">
                         {/* Branş renkli etiketle gösterilir: onlarca satır arasında
                             "Kasko" ile "Konut" düz metinken gözle ayırt edilemiyordu.
                             Renk tek başına bilgi taşımaz — branş adı etiketin içinde
