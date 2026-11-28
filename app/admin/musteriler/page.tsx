@@ -1,5 +1,6 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -12,7 +13,7 @@ import {
   whatsappBaglantisi,
 } from '@/lib/police';
 import {
-  KAYDEDILMEMIS_UYARISI, benzerMusteriBul, degisiklikVarMi, telefonMaskele,
+  KAYDEDILMEMIS_ONAYI, benzerMusteriBul, degisiklikVarMi, telefonMaskele,
 } from '@/lib/form-helpers';
 import { Field, FieldRow, Section, inputCls } from '@/components/admin/form-ui';
 import { useRouter } from 'next/navigation';
@@ -264,8 +265,10 @@ export default function CustomersPage() {
    * Esc'e basmak ya da Vazgeç'e tıklamak dakikalarca süren girişi uyarısız siliyordu.
    * Değişiklik yapılmışsa onay istenir.
    */
-  const formuKapat = () => {
-    if (degisiklikVarMi(ilkHal, editing) && !confirm(KAYDEDILMEMIS_UYARISI)) return;
+  const onayla = useOnay();
+
+  const formuKapat = async () => {
+    if (degisiklikVarMi(ilkHal, editing) && !(await onayla(KAYDEDILMEMIS_ONAYI))) return;
     setEditing(null);
     // Poliçe formuyla birebir aynı: ilk hâl de sıfırlanır, yoksa bir sonraki
     // açılışta eski kaydın kıyası kalıyordu.
@@ -454,8 +457,8 @@ export default function CustomersPage() {
             <table className="w-full text-xs">
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr className="text-left text-[10px] uppercase tracking-wider text-slate-500">
-                  <th className="px-4 py-3">Müşteri No</th>
-                  <th className="px-4 py-3">Ad / Unvan</th>
+                  <th className="hidden sm:table-cell px-4 py-3">Müşteri No</th>
+                  <th className="px-4 py-3 sticky left-0 z-[1] bg-slate-50 sm:static">Ad / Unvan</th>
                   <th className="px-4 py-3">İletişim</th>
                   <th className="px-4 py-3">Poliçe</th>
                   <th className="px-4 py-3">Branşlar</th>
@@ -478,16 +481,18 @@ export default function CustomersPage() {
                     <tr
                       key={c.id}
                       onClick={() => router.push(`/admin/musteriler/${c.id}`)}
-                      className="hover:bg-slate-50 cursor-pointer"
+                      className="bg-white hover:bg-slate-50 cursor-pointer"
                     >
-                      <td className="px-4 py-3 font-mono text-[11px] text-slate-600">{c.musteriNo}</td>
+                      <td className="hidden sm:table-cell px-4 py-3 font-mono text-[11px] text-slate-600">{c.musteriNo}</td>
                       {/* Kimlik numarası adın hemen altında: numara zaten "kimin?"
                           sorusuyla birlikte okunuyor, ayrı sütun hem araya mesafe
                           koyuyor hem tabloyu yatay kaydırmaya zorluyordu. Maskeleme
                           yok — panel yetkili personele açık ve numara poliçe
                           işlemlerinde okunmak zorunda; kopyalama düğmesi elle
                           yazmayı ortadan kaldırır. */}
-                      <td className="px-4 py-3">
+                      {/* Mobilde yatay kaydırmada sabit kalır: kayıt kimin, her an görünür. Müşteri no mobilde burada. */}
+                      <td className="px-4 py-3 sticky left-0 z-[1] bg-inherit shadow-[1px_0_0_#e2e8f0] max-w-[11rem] sm:static sm:max-w-none sm:shadow-none">
+                        <div className="sm:hidden font-mono text-[11px] text-slate-500">{c.musteriNo}</div>
                         <div className="font-bold text-slate-900 inline-flex items-center gap-1.5 flex-wrap">
                           {musteriAdi(c)}
                           <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${

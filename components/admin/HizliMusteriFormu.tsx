@@ -1,10 +1,11 @@
 'use client';
 
+import { useOnay } from '@/components/admin/OnayPenceresi';
 import React, { useMemo, useState } from 'react';
 import { Building2, Plus, Trash2, User, UserPlus } from 'lucide-react';
 import type { Customer, CorporateContact, CustomerType } from '@/lib/types';
 import { bicimlendirAd, bicimlendirSoyad, musteriAdi } from '@/lib/police';
-import { KAYDEDILMEMIS_UYARISI, adSoyadBicimlendir, degisiklikVarMi } from '@/lib/form-helpers';
+import { KAYDEDILMEMIS_ONAYI, adSoyadBicimlendir, degisiklikVarMi } from '@/lib/form-helpers';
 import { Field, FieldRow, inputCls } from './form-ui';
 import { CinsiyetSecici } from './CinsiyetSecici';
 
@@ -79,6 +80,7 @@ export function HizliMusteriFormu({
   kaydetEtiketi = 'Ekle ve Seç',
 }: HizliMusteriFormuProps) {
   const [kayit, setKayit] = useState<Customer>(() => bosKayit(baslangicTipi, baslangicAdi));
+  const onayla = useOnay();
   const [hata, setHata] = useState('');
   const [kaydediliyor, setKaydediliyor] = useState(false);
 
@@ -189,8 +191,11 @@ export function HizliMusteriFormu({
     if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();
-      if (degisiklikVarMi(ilkHal, kayit) && !confirm(KAYDEDILMEMIS_UYARISI)) return;
-      onIptal();
+      // preventDefault/stopPropagation yukarıda eşzamanlı yapıldı; onay beklenirken olay biter.
+      void (async () => {
+        if (degisiklikVarMi(ilkHal, kayit) && !(await onayla(KAYDEDILMEMIS_ONAYI))) return;
+        onIptal();
+      })();
       return;
     }
 

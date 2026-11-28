@@ -394,8 +394,8 @@ export default function QuotesCrmPage() {
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-slate-500 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
-                  <th className="p-3.5">Tarih</th>
-                  <th className="p-3.5">Müşteri Adı</th>
+                  <th className="hidden sm:table-cell p-3.5">Tarih</th>
+                  <th className="p-3.5 sticky left-0 z-[1] bg-slate-50 sm:static">Müşteri Adı</th>
                   <th className="p-3.5">İletişim</th>
                   <th className="p-3.5">İstenen Sigorta</th>
                   <th className="p-3.5">Şehir / İlçe</th>
@@ -405,12 +405,14 @@ export default function QuotesCrmPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredQuotes.map((q) => (
-                  <tr key={q.id} className="hover:bg-slate-50 transition-colors">
-                    <td className="p-3.5 text-slate-500 font-mono text-[11px] whitespace-nowrap">
+                  <tr key={q.id} className="bg-white hover:bg-slate-50 transition-colors">
+                    <td className="hidden sm:table-cell p-3.5 text-slate-500 font-mono text-[11px] whitespace-nowrap">
                       {new Date(q.timestamp).toLocaleString('tr-TR')}
                     </td>
 
-                    <td className="p-3.5">
+                    {/* Mobilde yatay kaydırmada sabit kalır; tarih sütunu mobilde gizli olduğu için burada. */}
+                    <td className="p-3.5 sticky left-0 z-[1] bg-inherit shadow-[1px_0_0_#e2e8f0] max-w-[11rem] sm:static sm:max-w-none sm:shadow-none">
+                      <div className="sm:hidden font-mono text-[11px] text-slate-500">{new Date(q.timestamp).toLocaleString('tr-TR')}</div>
                       <div className="font-bold text-slate-900">{q.fullName}</div>
                       {q.email && <div className="text-[10px] text-slate-400">{q.email}</div>}
                     </td>

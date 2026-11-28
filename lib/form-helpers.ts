@@ -261,8 +261,12 @@ export function gecmisDegerler<T>(kayitlar: readonly T[], sec: (kayit: T) => str
 /**
  * Kaydedilmemiş veri uyarısı; üç formda da aynı cümle çıksın diye tek yerde.
  */
-export const KAYDEDILMEMIS_UYARISI =
-  'Kaydedilmemiş değişiklikler var. Formu kapatmak istediğinizden emin misiniz?';
+/** Kaydedilmemiş değişiklikle formu kapatma onayı (useOnay): Vazgeç forma döner, onay değişiklikleri atar. */
+export const KAYDEDILMEMIS_ONAYI = {
+  baslik: 'Kaydedilmemiş değişiklikler var',
+  aciklama: 'Form kapatılırsa girdiğiniz bilgiler kaybolur.',
+  onayEtiketi: 'Değişiklikleri at',
+} as const;
 
 /**
  * Form açılış hâlinden bu yana değişiklik yapıldı mı?

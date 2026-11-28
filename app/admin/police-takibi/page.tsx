@@ -10,7 +10,7 @@ import {
 import type { Customer, InsuranceService, Policy, PolicyStatus } from '@/lib/types';
 import { ACILIYET_STIL, EXPIRY_FILTERS, VARSAYILAN_HATIRLATMA_METNI, aciliyet, filtreyeUyuyorMu, formatTarih, formatTutar, hatirlatmaMetniOlustur, kalanGun, musteriAdi, plakayiBul, riskTanimiPlakasiz, toWhatsAppNumber, whatsappBaglantisi } from '@/lib/police';
 import {
-  KAYDEDILMEMIS_UYARISI, birYilSonrasi, degisiklikVarMi, gecmisDegerler, komisyonHesapla,
+  KAYDEDILMEMIS_ONAYI, birYilSonrasi, degisiklikVarMi, gecmisDegerler, komisyonHesapla,
   sureyiCikar, tarihEkle,
   type SureBirimi,
 } from '@/lib/form-helpers';
@@ -391,8 +391,8 @@ function PoliceTakibiIcerik() {
    * içeriyor; yanlışlıkla Esc'e basmak dakikalarca süren girişi uyarısız siliyordu.
    * Müşteri formundaki kalıbın aynısı.
    */
-  function formuKapat() {
-    if (degisiklikVarMi(ilkHal, editing) && !confirm(KAYDEDILMEMIS_UYARISI)) return;
+  async function formuKapat() {
+    if (degisiklikVarMi(ilkHal, editing) && !(await onayla(KAYDEDILMEMIS_ONAYI))) return;
     setEditing(null);
     setIlkHal(null);
     // Panel formla birlikte kapanır; yeniden açıldığında yarım kalmış bir
@@ -632,7 +632,7 @@ function PoliceTakibiIcerik() {
                   negatif kenar boşluğu da bu büyümeyi geri alarak yerleşimi aynı bırakır. */}
               <thead className="bg-slate-50 border-b border-slate-200">
                 <tr className="text-left text-[10px] uppercase tracking-wider text-slate-500">
-                  <th className="px-4 py-3">
+                  <th className="px-4 py-3 sticky left-0 z-[1] bg-slate-50 sm:static">
                     <button onClick={() => toggleSort('musteri')} className="inline-flex items-center gap-1 py-3 -my-3 hover:text-slate-800">
                       Müşteri <ArrowUpDown className="w-3 h-3" />
                     </button>
@@ -666,8 +666,9 @@ function PoliceTakibiIcerik() {
                   const waHazir = Boolean(toWhatsAppNumber(c?.mobilTelefon));
 
                   return (
-                    <tr key={p.id} className="hover:bg-slate-50">
-                      <td className="px-4 py-3">
+                    <tr key={p.id} className="bg-white hover:bg-slate-50">
+                      {/* Mobilde yatay kaydırmada sabit kalır: poliçe kimin, her an görünür. */}
+                      <td className="px-4 py-3 sticky left-0 z-[1] bg-inherit shadow-[1px_0_0_#e2e8f0] max-w-[11rem] sm:static sm:max-w-none sm:shadow-none">
                         <div className="font-bold text-slate-900">{c ? musteriAdi(c) : '— (müşteri silinmiş)'}</div>
                         {p.sigortaliAdi && (
                           <div className="text-[10px] text-slate-500">Sigortalı: {p.sigortaliAdi}</div>

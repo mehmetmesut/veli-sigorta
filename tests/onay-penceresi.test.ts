@@ -1,13 +1,10 @@
 /**
- * Panelde olumsuz işlemlerin tarayıcının `confirm()` kutusuyla onaylanmamasını güvenceye alır.
+ * Panelde onayların tarayıcının `confirm()` kutusuyla alınmamasını güvenceye alır.
  *
  * NEDEN VAR: `confirm()` buton sırasını ve ilk odağı işletim sistemine bırakır; buton
  * yerleşimi kuralı (Vazgeç solda ve ilk odakta, onaylayan sağda) ancak sayfa içi pencereyle
- * (components/admin/OnayPenceresi.tsx → useOnay) sağlanır. Silme, temizleme, pasife alma
- * onayları oraya taşındı.
- *
- * İstisna: kaydedilmemiş değişiklikle formu kapatma uyarısı (KAYDEDILMEMIS_UYARISI) bir kayda
- * dokunmaz; kuralın "arada kalan işlem" sınıfındadır ve kullanıcı kararıyla `confirm()` kalır.
+ * (components/admin/OnayPenceresi.tsx → useOnay) sağlanır. Silme, temizleme, pasife alma ve
+ * kaydedilmemiş değişiklikle formu kapatma onaylarının hepsi oraya taşındı.
  */
 
 import assert from 'node:assert/strict';
@@ -25,14 +22,12 @@ function tsxDosyalari(dizin: string): string[] {
   });
 }
 
-test('panelde olumsuz işlem onayı confirm() ile yapılmaz', () => {
+test('panelde onay confirm() ile alınmaz', () => {
   const ihlaller: string[] = [];
   for (const dosya of [...tsxDosyalari(path.join(KOK, 'app/admin')), ...tsxDosyalari(path.join(KOK, 'components/admin'))]) {
     fs.readFileSync(dosya, 'utf8').split('\n').forEach((satir, i) => {
       const yorum = /^\s*(\/\/|\*|\/\*)/.test(satir);
-      if (!yorum && /\bconfirm\(/.test(satir) && !satir.includes('KAYDEDILMEMIS_UYARISI')) {
-        ihlaller.push(`${path.relative(KOK, dosya)}:${i + 1}`);
-      }
+      if (!yorum && /\bconfirm\(/.test(satir)) ihlaller.push(`${path.relative(KOK, dosya)}:${i + 1}`);
     });
   }
   assert.deepEqual(ihlaller, [], `confirm() yerine useOnay kullanın:\n${ihlaller.join('\n')}`);

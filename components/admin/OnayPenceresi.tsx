@@ -33,11 +33,15 @@ type Istek = OnaySecenekleri & { coz: (sonuc: boolean) => void };
 export function OnaySaglayici({ children }: { children: React.ReactNode }) {
   const [istek, setIstek] = useState<Istek | null>(null);
   const pencere = useRef<HTMLDialogElement>(null);
+  // Pencere açıkken gelen ikinci istek (ör. sayfanın Esc dinleyicisinden) vazgeçilmiş sayılır;
+  // yoksa ilk isteğin sözü hiç çözülmez ve pencere yanlış kayda bağlanırdı.
+  const acikRef = useRef(false);
 
-  const onayla = useCallback<Onayla>(
-    (secenekler) => new Promise<boolean>((coz) => setIstek({ ...secenekler, coz })),
-    [],
-  );
+  const onayla = useCallback<Onayla>((secenekler) => {
+    if (acikRef.current) return Promise.resolve(false);
+    acikRef.current = true;
+    return new Promise<boolean>((coz) => setIstek({ ...secenekler, coz }));
+  }, []);
 
   // showModal: arka plan etkisizleşir, odak pencerede kalır ve ilk düğmeye (Vazgeç) gider.
   useEffect(() => {
@@ -47,6 +51,7 @@ export function OnaySaglayici({ children }: { children: React.ReactNode }) {
 
   const kapat = (sonuc: boolean) => {
     if (!istek) return;
+    acikRef.current = false;
     istek.coz(sonuc);
     setIstek(null);
     pencere.current?.close();
@@ -64,6 +69,11 @@ export function OnaySaglayici({ children }: { children: React.ReactNode }) {
         onCancel={(e) => {
           e.preventDefault();
           kapat(false);
+        }}
+        // Esc yalnız bu pencereyi kapatır: sayfaların `window` Esc dinleyicisine ulaşırsa
+        // arkadaki formu (ör. poliçe formu) da kapatıyordu.
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') e.stopPropagation();
         }}
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-6 text-slate-800 shadow-2xl backdrop:bg-slate-900/50"
       >
