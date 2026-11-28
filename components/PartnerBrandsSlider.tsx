@@ -30,12 +30,13 @@ export function PartnerBrandsSlider({ partners = [] }: PartnerBrandsSliderProps)
         </div>
 
         {/* Partners Grid */}
-        {/* Mobilde 3 sütun: 3 şirketlik portföyde 2 sütun bir kartı yalnız bırakıp boş hücre açıyordu. */}
-        <div className="grid grid-cols-3 md:grid-cols-5 gap-2 sm:gap-4">
+        {/* Mobilde 2 sütun; tek sayıda şirkette son kart iki sütunu kaplar. 3 sütun boş hücreyi
+            kapatıyordu ama logoları 71x27px'e küçültüp okunmaz yapıyordu. */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
           {activePartners.map((partner) => (
             <div
               key={partner.id}
-              className="p-2.5 sm:p-3.5 bg-[#FDFCFB] border border-[#E5E1DB] hover:border-[#003366] transition-all flex flex-col items-center text-center justify-between group"
+              className="max-sm:[&:last-child:nth-child(odd)]:col-span-2 p-3.5 bg-[#FDFCFB] border border-[#E5E1DB] hover:border-[#003366] transition-all flex flex-col items-center text-center justify-between group"
             >
               <div className="w-full h-12 flex items-center justify-center p-1">
                 <ContentImage
