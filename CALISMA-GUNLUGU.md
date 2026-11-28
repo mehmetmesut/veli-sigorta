@@ -25,3 +25,7 @@
 | 29.11.2026 01:10 | Mobil UI/UX Faz 2: başlık 118→65px, alt eylem çubuğu (Ara/WhatsApp/Hasar), menüye Bilgi Merkezi+Ara, SSS akordiyon (7.928→5.266px) | 350px + masaüstü doğrulandı | Tamamlandı |
 | 29.11.2026 01:10 | Mobil UI/UX Faz 3: kategori-hizmet eşleşmesi (veri), şirket kartları 3 sütun, dokunma alanı 16→40px, 11px altı yazı 104→0 | 350px'te doğrulandı | Tamamlandı |
 | 29.11.2026 01:10 | Mobil UI/UX Faz 4 (panel): yan menü açılır-kapanır (içerik 803→57px), form alanları mobilde 16px, simge düğmeler ≥36px, erişilebilir adlar, telefon kırılması | 15 panel sayfası 350px'te taşmasız; masaüstü değişmedi (20261129-05) | Tamamlandı |
+| 29.11.2026 01:51 | Ana sayfadan "Öne Çıkan Sigorta Hizmetlerimiz" kaldırıldı (yönlendiriciyle tekrar); 350px'te sayfa 13.546→10.622px | Canlıda (20261129-06) | Tamamlandı |
+| 29.11.2026 01:51 | Panelde Sil/Temizle düğmeleri 10 ekranda en sola; confirm() yerine OnayPenceresi (useOnay) — 11 olumsuz işlem; koruma testi | Pencere: modal, Vazgeç solda+ilk odak, Esc vazgeçer, silme olmadı (26 soru) | Tamamlandı |
+| 29.11.2026 01:51 | Ana sayfadan "Öne Çıkan Sigorta Hizmetlerimiz" kaldırıldı (yönlendiriciyle tekrar); 350px sayfa 13.546→10.622px | Canlıda (20261129-06) | Tamamlandı |
+| 29.11.2026 01:51 | Panelde Sil/Temizle 10 ekranda en solda; confirm() yerine OnayPenceresi (useOnay), 11 olumsuz işlem; koruma testi | Modal, Vazgeç solda ve ilk odakta, Esc vazgeçer; silme olmadı (26 soru) | Tamamlandı |
