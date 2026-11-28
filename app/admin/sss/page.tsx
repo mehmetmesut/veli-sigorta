@@ -184,12 +184,14 @@ export default function FaqCmsPage() {
               <div className="flex items-center gap-1 shrink-0">
                 <button
                   onClick={() => setEditingFaq(f)}
+                  aria-label="Soruyu düzenle"
                   className="p-1.5 rounded bg-blue-50 text-blue-900 font-bold text-xs"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => handleDelete(f.id)}
+                  aria-label="Soruyu sil"
                   className="p-1.5 rounded bg-rose-50 text-rose-700 font-bold text-xs"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

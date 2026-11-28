@@ -18,6 +18,16 @@
   textarea {
     font-size: 16px;
   }
+
+  /* Yalnız simgeli düğmeler (düzenle, sil, kopyala…) 26px kalıyor, parmakla ıskalanıyordu. */
+  main button:has(> svg:only-child),
+  main a[href]:has(> svg:only-child) {
+    min-width: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 @layer base {

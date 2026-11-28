@@ -517,7 +517,7 @@ export default function CustomersPage() {
                         {c.mobilTelefon && (
                           <div className="flex items-center gap-1.5">
                             <Phone className="w-3 h-3 shrink-0 text-slate-400" />
-                            <a href={`tel:${c.mobilTelefon.replace(/\D/g, '')}`} className="hover:underline">
+                            <a href={`tel:${c.mobilTelefon.replace(/\D/g, '')}`} className="hover:underline whitespace-nowrap">
                               {c.mobilTelefon}
                             </a>
                             {waBaglantisi && (
