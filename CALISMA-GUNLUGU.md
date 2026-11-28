@@ -29,3 +29,6 @@
 | 29.11.2026 01:51 | Panelde Sil/Temizle düğmeleri 10 ekranda en sola; confirm() yerine OnayPenceresi (useOnay) — 11 olumsuz işlem; koruma testi | Pencere: modal, Vazgeç solda+ilk odak, Esc vazgeçer, silme olmadı (26 soru) | Tamamlandı |
 | 29.11.2026 01:51 | Ana sayfadan "Öne Çıkan Sigorta Hizmetlerimiz" kaldırıldı (yönlendiriciyle tekrar); 350px sayfa 13.546→10.622px | Canlıda (20261129-06) | Tamamlandı |
 | 29.11.2026 01:51 | Panelde Sil/Temizle 10 ekranda en solda; confirm() yerine OnayPenceresi (useOnay), 11 olumsuz işlem; koruma testi | Modal, Vazgeç solda ve ilk odakta, Esc vazgeçer; silme olmadı (26 soru) | Tamamlandı |
+| 29.11.2026 02:18 | Kaydedilmemiş değişiklik uyarısı (3 yer) OnayPenceresi ile; panelde confirm() kalmadı (test); Esc yalnız onay penceresini kapatır | Canlıda (20261129-07) | Tamamlandı |
+| 29.11.2026 02:18 | Müşteri/poliçe/teklif tablolarında mobilde ad sütunu sabit; kalan gün rozeti ve telefonlar kırılmıyor; poliçe satırı 159→100px | 350px ve masaüstünde doğrulandı (20261129-09) | Tamamlandı |
+| 29.11.2026 02:18 | Sompo logosu amblem olarak yeniden oturtuldu (veri); şirket kartları mobilde 2 sütun + tek kalan tam genişlik, logolar 71x27→103x40 | Canlıda (20261129-10) | Tamamlandı |
