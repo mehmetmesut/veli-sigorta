@@ -66,3 +66,11 @@ test('tanımsız ve boş alanlar sorun çıkarmaz', () => {
 test('eşleşmeyen sorgu false döner', () => {
   assert.equal(metinAramasiEslesiyorMu(['Kasko Sigortası'], 'konut'), false);
 });
+
+test('uzunTarih ISO tarihi Türkçe ay adıyla yazar, tanınmayanı olduğu gibi bırakır', async () => {
+  const { uzunTarih } = await import('../lib/turkce');
+  assert.equal(uzunTarih('2026-11-26'), '26 Kasım 2026');
+  assert.equal(uzunTarih('2026-01-05T10:00:00Z'), '5 Ocak 2026');
+  assert.equal(uzunTarih('dün'), 'dün');
+  assert.equal(uzunTarih(undefined), '');
+});

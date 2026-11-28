@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getDb } from '@/lib/db';
+import { uzunTarih } from '@/lib/turkce';
 import { serializeJsonLd } from '@/lib/json-ld';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -96,7 +97,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <span>•</span>
               <span className="inline-flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>{post.publishedAt}</span>
+                <time dateTime={post.publishedAt}>{uzunTarih(post.publishedAt)}</time>
               </span>
               <span>•</span>
               <span className="inline-flex items-center gap-1">
@@ -124,7 +125,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           <div className="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-2xs space-y-6">
             <div
-              className="prose prose-slate max-w-none text-xs sm:text-sm leading-relaxed space-y-4"
+              className="prose prose-slate prose-base max-w-none prose-headings:font-serif prose-headings:text-slate-900 prose-a:text-blue-800"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
 

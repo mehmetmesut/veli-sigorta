@@ -236,11 +236,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-2xs space-y-4">
                 <h2 className="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-blue-800" />
-                  <span>{service.title} Nedir?</span>
+                  {/* İçerik zaten "... Nedir?" başlığıyla açılıyor; kart başlığı aynısını tekrarlıyordu. */}
+                  <span>{service.title} Hakkında</span>
                 </h2>
 
                 <div
-                  className="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3"
+                  className="prose prose-slate prose-sm sm:prose-base max-w-none prose-headings:font-serif prose-headings:text-slate-900 prose-a:text-blue-800"
                   dangerouslySetInnerHTML={{ __html: service.richContent }}
                 />
               </div>

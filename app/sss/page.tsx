@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { HelpCircle, MessageCircle } from 'lucide-react';
+import { ChevronDown, HelpCircle, MessageCircle } from 'lucide-react';
 import { getGeneralWhatsAppUrl } from '@/lib/whatsapp';
 import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/page-metadata';
@@ -72,14 +72,17 @@ export default async function FAQPage() {
 
         <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-6">
           <div className="space-y-4">
-            {faqs.map((faq) => (
-              <div key={faq.id} className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
-                <h2 className="font-bold text-slate-900 text-base flex items-start gap-2.5">
+            {/* Akordiyon: 26 açık cevap mobilde 7.900px tutuyordu. Cevaplar DOM'da kalır;
+                FAQPage yapısal verisi ve arama motorları için içerik eksilmez. */}
+            {faqs.map((faq, i) => (
+              <details key={faq.id} open={i === 0} className="group rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                <summary className="p-5 cursor-pointer list-none flex items-start gap-2.5 [&::-webkit-details-marker]:hidden">
                   <HelpCircle className="w-5 h-5 text-blue-800 shrink-0 mt-0.5" />
-                  <span>{faq.question}</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pl-7.5">{faq.answer}</p>
-              </div>
+                  <h2 className="flex-1 font-bold text-slate-900 text-base">{faq.question}</h2>
+                  <ChevronDown className="w-5 h-5 text-slate-400 shrink-0 mt-0.5 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="px-5 pb-5 text-sm text-slate-600 leading-relaxed pl-12.5">{faq.answer}</p>
+              </details>
             ))}
           </div>
 

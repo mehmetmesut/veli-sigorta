@@ -44,7 +44,7 @@ export function Footer({ company }: FooterProps) {
   ];
 
   return (
-    <footer className="bg-[#1A1A1A] text-[#FDFCFB] pt-16 pb-8 border-t border-[#333]">
+    <footer className="bg-[#1A1A1A] text-[#FDFCFB] pt-16 pb-24 lg:pb-8 border-t border-[#333]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#333]">
           
@@ -199,6 +199,38 @@ export function Footer({ company }: FooterProps) {
         </div>
 
       </div>
+
+      {/* Mobil sabit eylem çubuğu: telefondan gelen ziyaretçinin üç ana işi (aramak, yazmak,
+          hasar bildirmek) her kaydırma konumunda başparmağın altında durur. Masaüstünde
+          üst çubuk aynı işi gördüğü için gizli. */}
+      <nav
+        aria-label="Hızlı iletişim"
+        className="lg:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 bg-[#1A1A1A] border-t border-[#333] pb-[env(safe-area-inset-bottom)]"
+      >
+        <a
+          href={`tel:${(company.phones[0] || '').replace(/\s/g, '')}`}
+          className="flex flex-col items-center justify-center gap-0.5 py-2.5 text-white text-[11px] font-bold uppercase tracking-wider"
+        >
+          <Phone className="w-5 h-5" />
+          <span>Ara</span>
+        </a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center justify-center gap-0.5 py-2.5 bg-[#003366] text-white text-[11px] font-bold uppercase tracking-wider"
+        >
+          <MessageCircle className="w-5 h-5" />
+          <span>WhatsApp</span>
+        </a>
+        <Link
+          href="/hasar-aninda"
+          className="flex flex-col items-center justify-center gap-0.5 py-2.5 bg-[#D92D20] text-white text-[11px] font-bold uppercase tracking-wider"
+        >
+          <Shield className="w-5 h-5" />
+          <span>Hasar</span>
+        </Link>
+      </nav>
     </footer>
   );
 }

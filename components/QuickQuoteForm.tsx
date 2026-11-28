@@ -51,7 +51,8 @@ export function QuickQuoteForm({
             aria-describedby={helpTextId}
             value={service}
             onChange={(event) => setService(event.target.value)}
-            className="w-full px-3.5 py-2.5 border border-[#E5E1DB] text-xs font-bold text-[#1A1A1A] bg-white focus:outline-hidden focus:border-[#1A1A1A]"
+            // 16px altı form yazısında iPhone Safari odaklanınca sayfayı büyütüp düzeni bozuyor.
+            className="w-full px-3.5 py-3 sm:py-2.5 border border-[#E5E1DB] text-base sm:text-xs font-bold text-[#1A1A1A] bg-white focus:outline-hidden focus:border-[#1A1A1A]"
           >
             {SERVICE_OPTIONS.map((option) => (
               <option key={option} value={option}>{option}</option>

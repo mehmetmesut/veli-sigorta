@@ -56,3 +56,16 @@ export function metinAramasiEslesiyorMu(
   const metin = aramaNormalize(alanlar.filter(Boolean).join(' '));
   return kelimeler.every((kelime) => metin.includes(kelime));
 }
+
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+/**
+ * "2026-11-26" → "26 Kasım 2026". Sunucunun saat dilimine bağlı kalmasın diye tarih
+ * parçalanarak okunur; tanınmayan değer olduğu gibi döner (bozuk veri ekranda kaybolmasın).
+ */
+export function uzunTarih(deger: string | undefined | null): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(deger ?? '');
+  if (!m) return deger ?? '';
+  const ay = AYLAR[Number(m[2]) - 1];
+  return ay ? `${Number(m[3])} ${ay} ${m[1]}` : (deger ?? '');
+}

@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Paket yüklüydü ama kayıtlı değildi: blog ve hizmet metinlerindeki `prose` sınıfı hiçbir stil
+   üretmiyor, ara başlıklar paragraftan ayırt edilmiyordu. */
+@plugin "@tailwindcss/typography";
 
 @layer base {
   body {

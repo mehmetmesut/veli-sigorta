@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getDb } from '@/lib/db';
+import { uzunTarih } from '@/lib/turkce';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ArrowRight, Newspaper, Calendar, User } from 'lucide-react';
@@ -93,7 +94,7 @@ export default async function NewsBlogPage() {
                     <div className="flex items-center gap-3 text-[11px] text-slate-400 font-medium">
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="w-3 h-3" />
-                        <span>{post.publishedAt}</span>
+                        <time dateTime={post.publishedAt}>{uzunTarih(post.publishedAt)}</time>
                       </span>
                       <span>•</span>
                       <span className="inline-flex items-center gap-1">

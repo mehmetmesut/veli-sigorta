@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getDb } from '@/lib/db';
+import { uzunTarih } from '@/lib/turkce';
 import { serializeJsonLd } from '@/lib/json-ld';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -23,6 +24,7 @@ import {
   Building2,
   ArrowRight,
   HelpCircle,
+  ChevronDown,
   AlertTriangle,
   FileText,
   MapPin,
@@ -345,7 +347,7 @@ export default async function HomePage() {
 
               {/* Right Box: Map & Address Highlight */}
               <div className="lg:col-span-6 bg-[#1A1A1A] text-[#FDFCFB] p-6 sm:p-8 space-y-6 border border-[#333]">
-                <div className="flex items-center justify-between border-b border-[#333] pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#333] pb-4">
                   <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#242424] text-[#F27D26] text-[10px] font-bold uppercase tracking-wider">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>Kepez Dokuma Acentemiz</span>
@@ -467,7 +469,7 @@ export default async function HomePage() {
                       </div>
 
                       <div className="p-5 space-y-2">
-                        <div className="text-[10px] text-[#8A7E72] uppercase tracking-widest font-medium">{post.publishedAt}</div>
+                        <div className="text-[10px] text-[#8A7E72] uppercase tracking-widest font-medium"><time dateTime={post.publishedAt}>{uzunTarih(post.publishedAt)}</time></div>
                         <h3 className="font-bold text-[#1A1A1A] text-base group-hover:text-[#003366] transition-colors line-clamp-2 uppercase tracking-wider">
                           {post.title}
                         </h3>
@@ -508,14 +510,17 @@ export default async function HomePage() {
             </div>
 
             <div className="space-y-3">
-              {faqs.map((faq) => (
-                <div key={faq.id} className="p-6 bg-[#FDFCFB] border border-[#E5E1DB] space-y-2">
-                  <h3 className="font-bold text-[#1A1A1A] text-sm flex items-start gap-2.5 uppercase tracking-wider">
+              {/* Akordiyon: beş açık cevap mobilde 1.300px tutuyordu. Cevaplar DOM'da kalır,
+                  arama motorları ve yapısal veri için içerik kaybolmaz. */}
+              {faqs.map((faq, i) => (
+                <details key={faq.id} open={i === 0} className="group bg-[#FDFCFB] border border-[#E5E1DB]">
+                  <summary className="p-5 cursor-pointer list-none flex items-start gap-2.5 font-bold text-[#1A1A1A] text-sm [&::-webkit-details-marker]:hidden">
                     <HelpCircle className="w-4 h-4 text-[#003366] shrink-0 mt-0.5" />
-                    <span>{faq.question}</span>
-                  </h3>
-                  <p className="text-xs text-[#555] leading-relaxed pl-6.5">{faq.answer}</p>
-                </div>
+                    <h3 className="flex-1">{faq.question}</h3>
+                    <ChevronDown className="w-4 h-4 text-[#8A7E72] shrink-0 mt-0.5 transition-transform group-open:rotate-180" aria-hidden />
+                  </summary>
+                  <p className="px-5 pb-5 text-sm text-[#555] leading-relaxed pl-11.5">{faq.answer}</p>
+                </details>
               ))}
             </div>
 

@@ -65,7 +65,9 @@ export function Header({
   return (
     <header className="sticky top-0 z-50 bg-[#FDFCFB] border-b border-[#E5E1DB] transition-all">
       {/* Top Utility Bar */}
-      <div className="bg-[#1A1A1A] text-[#FDFCFB] px-4 sm:px-8 py-2.5 text-[11px] tracking-widest uppercase">
+      {/* Mobilde gizli: telefon, WhatsApp ve hasar bağlantıları alttaki sabit eylem çubuğunda.
+          Yapışkan başlık mobilde ekranın %15'ini (118px) kaplıyordu. */}
+      <div className="hidden sm:block bg-[#1A1A1A] text-[#FDFCFB] px-4 sm:px-8 py-2.5 text-[11px] tracking-widest uppercase">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-6 flex-wrap">
             <span className="font-medium tracking-wider">
@@ -115,9 +117,9 @@ export function Header({
         slider/başlık içeriği görsel olarak hizasız duruyordu.
       */}
       <div className="px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto h-16 sm:h-20 flex items-center justify-between gap-4">
         <Link href="/" className="group py-2 shrink-0" aria-label="Veli Sigorta ana sayfa">
-          <Logo variant="full" height={52} priority />
+          <Logo variant="full" height={52} mobileHeight={42} priority />
         </Link>
 
         {/* Desktop Menu */}
@@ -208,8 +210,9 @@ export function Header({
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-[#1A1A1A]"
+          className="lg:hidden p-2.5 -mr-2 text-[#1A1A1A]"
           aria-label="Menüyü Aç/Kapat"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -218,7 +221,8 @@ export function Header({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#FDFCFB] border-b border-[#E5E1DB] px-6 pt-3 pb-8 space-y-4">
+        // Başlık yapışkan olduğu için ekrandan uzun menünün altı erişilemez kalırdı; kendi içinde kayar.
+        <div className="lg:hidden bg-[#FDFCFB] border-b border-[#E5E1DB] px-6 pt-3 pb-8 space-y-4 max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <div className="space-y-2">
             {navLinks.map((link) => (
               <Link
@@ -232,9 +236,26 @@ export function Header({
                 {link.label}
               </Link>
             ))}
+            {/* Masaüstünde üst çubukta duran bağlantı; mobilde o çubuk gizli olduğu için burada. */}
+            <Link
+              href="/bilgi-merkezi"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block py-2 text-sm font-bold uppercase tracking-wider ${
+                pathname === '/bilgi-merkezi' ? 'text-[#003366] border-l-2 border-[#003366] pl-3' : 'text-[#1A1A1A]'
+              }`}
+            >
+              Bilgi Merkezi
+            </Link>
           </div>
 
           <div className="pt-4 border-t border-[#E5E1DB] flex flex-col gap-3">
+            <a
+              href={`tel:${mainPhone.replace(/\s/g, '')}`}
+              className="w-full text-center py-3 border border-[#1A1A1A] text-[#1A1A1A] font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2"
+            >
+              <PhoneCall className="w-4 h-4" />
+              <span>Ara · {mainPhone}</span>
+            </a>
             <Link
               href="/teklif-al"
               onClick={() => setMobileMenuOpen(false)}
