@@ -301,7 +301,7 @@ export default function AdminDashboardPage() {
                     </td>
                     <td className="p-3 font-bold text-slate-900">{q.fullName}</td>
                     <td className="p-3 font-semibold text-blue-900">
-                      <a href={`tel:${q.phone}`} className="hover:underline">
+                      <a href={`tel:${q.phone}`} className="hover:underline whitespace-nowrap">
                         {q.phone}
                       </a>
                     </td>

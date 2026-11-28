@@ -111,7 +111,7 @@ export default function CategoriesCmsPage() {
         <div className="bg-white rounded-2xl p-6 border border-slate-300 shadow-xl space-y-4 text-xs">
           <div className="flex items-center justify-between border-b border-slate-200 pb-3">
             <h2 className="font-bold text-slate-900 text-base">Kategori Düzenle: {editingCategory.name}</h2>
-            <button onClick={() => setEditingCategory(null)} className="text-slate-400 hover:text-slate-700">
+            <button onClick={() => setEditingCategory(null)} aria-label="Kapat" className="text-slate-400 hover:text-slate-700">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -210,12 +210,14 @@ export default function CategoriesCmsPage() {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setEditingCategory(cat)}
+                  aria-label="Kategoriyi düzenle"
                   className="p-1.5 rounded bg-blue-50 text-blue-900 font-bold hover:bg-blue-100"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => handleDelete(cat.id)}
+                  aria-label="Kategoriyi sil"
                   className="p-1.5 rounded bg-rose-50 text-rose-700 font-bold hover:bg-rose-100"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
