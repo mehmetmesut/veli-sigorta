@@ -10,7 +10,8 @@ import { getBreadcrumbSchema, getWebPageSchema } from '@/lib/schema';
 
 // Eski sitenin /gizlilik, /aydinlatma-metni ve /cerez-politikasi adresleri Google'da 404 veriyordu;
 // ikincisi buraya, üçüncüsü #cerezler bölümüne yönlendirilir (next.config.ts).
-// Metin sitenin gerçek veri işleyişine göre yazıldı; yayından önce hukuk danışmanına okutulmalı.
+// Metin sitenin gerçek veri işleyişine göre yazıldı ve hukukçu tarafından onaylandı (30.11.2026).
+// Veri işleyişi değişirse (yeni form, yeni çerez, yeni aktarım) metin de güncellenip yeniden onaylatılmalı.
 export const revalidate = 3600;
 
 const GUNCELLEME = '30 Kasım 2026';
