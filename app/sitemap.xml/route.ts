@@ -23,6 +23,7 @@ export async function GET() {
     '/haberler',
     '/iletisim',
     '/teklif-al',
+    '/gizlilik',
   ];
 
   const servicePages = db.services

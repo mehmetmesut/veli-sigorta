@@ -52,6 +52,22 @@ const nextConfig: NextConfig = {
       {source: '/api/:path*', headers: [{key: 'X-Robots-Tag', value: 'noindex, nofollow'}]},
     ];
   },
+  // Sitenin eski sürümünden kalan adresler Google'da 404 veriyordu (Search Console, 30.11.2026).
+  // Kalıcı yönlendirme Google'a eski adresi bırakıp yenisini dizine almasını söyler.
+  async redirects() {
+    return [
+      { source: '/sigortalar', destination: '/hizmetlerimiz', permanent: true },
+      { source: '/sigortalar/arac', destination: '/hizmetlerimiz/kasko-sigortasi', permanent: true },
+      { source: '/sigortalar/saglik', destination: '/hizmetlerimiz/tamamlayici-saglik-sigortasi', permanent: true },
+      { source: '/sigortalar/ev-yasam', destination: '/hizmetlerimiz/konut-sigortasi', permanent: true },
+      { source: '/sigortalar/isletme', destination: '/hizmetlerimiz/isyeri-sigortasi', permanent: true },
+      { source: '/sigortalar/sorumluluk', destination: '/hizmetlerimiz/isveren-sorumluluk-sigortasi', permanent: true },
+      { source: '/sigortalar/:yol*', destination: '/hizmetlerimiz', permanent: true },
+      { source: '/sik-sorulan-sorular', destination: '/sss', permanent: true },
+      { source: '/aydinlatma-metni', destination: '/gizlilik', permanent: true },
+      { source: '/cerez-politikasi', destination: '/gizlilik#cerezler', permanent: true },
+    ];
+  },
   // Allow access to remote image placeholder.
   images: {
     // Next.js 16 yalnizca bu listedeki kalite degerlerine izin verir; liste

@@ -41,6 +41,7 @@ export function Footer({ company }: FooterProps) {
     { name: 'Sigorta Haberleri & Blog', href: '/haberler' },
     { name: 'İletişim & Konum', href: '/iletisim' },
     { name: 'Teklif Al', href: '/teklif-al' },
+    { name: 'Gizlilik ve KVKK', href: '/gizlilik' },
   ];
 
   return (
