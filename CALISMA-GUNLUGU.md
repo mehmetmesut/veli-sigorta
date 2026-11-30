@@ -35,3 +35,4 @@
 | 30.11.2026 12:01 | Search Console uyarısı (30.11): eski siteden kalan 11 adres 404 → kalıcı yönlendirme; /gizlilik (KVKK aydınlatma + çerezler) eklendi, footer ve site haritasında | Canlıda (20261130-01); IndexNow 200; site haritası yeniden okundu (33 sayfa); 404 için doğrulama başladı | Tamamlandı |
 | 30.11.2026 12:01 | Sunucuda /etc/plesk/plesk.sh (OdeaWEB lisans betiği): curl|bash ile uzaktan betik çalıştırıyor, Plesk lisans sunucularını hosts ile engelliyor, döngüde birikiyor (3 kopya) | Dokunulmadı; kullanıcıya bildirildi | Beklemede |
 | 30.11.2026 12:02 | Gizlilik ve KVKK metni hukukçu tarafından onaylandı | Kodda ve kayıtta işlendi | Tamamlandı |
+| 30.11.2026 12:03 | /etc/plesk/plesk.sh: kullanıcı kararıyla kapsam dışı (OdeaWEB sorumluluğunda) | Kayıt kapatıldı | Tamamlandı |
